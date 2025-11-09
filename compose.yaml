@@ -1,0 +1,33 @@
+services:
+  mysql01:
+    image: mysql
+    container_name: mysql01
+    networks:
+      wordpress01:
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: wordpress01db
+      MYSQL_USER: wordpress01user
+      MYSQL_PASSWORD: password
+    command:
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+  wordpress01:
+    depends_on:
+      - mysql01
+    image: wordpress
+    container_name: wordpress01
+    networks:
+      wordpress01:
+    ports:
+      - 8085:80
+    restart: always
+    environment:
+      WORDPRESS_DB_HOST: mysql01
+      WORDPRESS_DB_NAME: wordpress01db
+      WORDPRESS_DB_USER: wordpress01user
+      WORDPRESS_DB_PASSWORD: password
+networks:
+  wordpress01:
+    name: wordpress01
